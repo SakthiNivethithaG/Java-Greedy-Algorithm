@@ -1,0 +1,100 @@
+Greedy Algorithm:
+
+Pattern Classification:
+ ____________________________________________________________________________
+|         Pattern                    |                 Example               |
+|____________________________________|_______________________________________|
+|1. Earliest Finish First            |           Activity Selection          |
+|2. Highest Profit First             |           Job Sequencing              |
+|3. Largest/Smallest First           |           Fractional knapsack         |
+|4. Sort and Choose                  |           Assign Cookies              |
+|5. Local Reachability               |           Jump Game                   |
+|6. Priority Queue Based             |           IPO, Refueling Stops        |
+|7. Greedy on Graphs                 |           Dijkstra, Prim, Kruskal     |
+|____________________________________|_______________________________________|
+
+
+Greedy Algorithm:
+     Chooses nearest(shortest) solution
+
+Dynamic Programming:
+     Explore all solutions and choose the best solution.
+
+Characteristics of Greedy:
+   1. Choose the locally best option.
+   2. Never come back and change decisions.
+   3. Keep moving forward.
+
+Example : coin change                       
+  
+coins:1,3,4                        Greedy           Optimal
+Amount =6                          4+1+1             3+3
+                   Total Coins   = 3 coins         = 2 coins
+
+
+Example:
+A student wants to attend maximum seminars. Each seminar has start and end time. A student can attend only one seminar at a time. Find the maximum number of seminars he can attend.
+Start = [1, 3, 0, 5, 8, 5]
+End   = [2, 4, 6, 7, 9, 9]
+
+Dry run table :
+
+i  Seminar (start,end)	         start >= lastEnd ?     Action	 count	 lastEnd
+1	(3,4)	                      3 ≥ 2 ✔    	Select	   2	    4
+2	(0,6)	                      0 ≥ 4 ✘	        Skip	   2	    4
+3	(5,7)	                      5 ≥ 4 ✔	        Select	   3	    7
+4	(8,9)	                      8 ≥ 7 ✔	        Select	   4	    9
+5	(5,9)	                      5 ≥ 9 ✘	        Skip	   4	    9
+
+
+
+Program:
+
+import java.util.*;
+
+public class Main {
+
+    static class Seminar {
+        int start, end;
+
+        Seminar(int start, int end) {
+            this.start = start;
+            this.end = end;
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+
+        Seminar[] seminars = new Seminar[n];
+
+        for (int i = 0; i < n; i++) {
+            int start = sc.nextInt();
+            int end = sc.nextInt();
+            seminars[i] = new Seminar(start, end);
+        }
+
+        Arrays.sort(seminars, Comparator.comparingInt(s -> s.end));
+
+        int count = 1;
+        int lastEnd = seminars[0].end;
+
+        for (int i = 1; i < n; i++) {
+            if (seminars[i].start >= lastEnd) {
+                count++;
+                lastEnd = seminars[i].end;
+            }
+        }
+
+        System.out.println(count);
+    }
+}
+
+
+
+
+
+
+
